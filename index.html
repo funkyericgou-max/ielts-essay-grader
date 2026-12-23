@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IELTS Essay Grader — 雅思作文批阅系统</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232d5a41'/><text y='.72em' x='50' text-anchor='middle' font-size='40' font-weight='700' fill='white' font-family='sans-serif'>IELTS</text></svg>">
+<title>个人工作台 — 雅思备考与健身管理</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232d5a41'/><text y='.72em' x='50' text-anchor='middle' font-size='36' font-weight='700' fill='white' font-family='sans-serif'>GO</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -1082,6 +1082,86 @@ html{font-family:var(--font-body);background:var(--bg);color:var(--text-primary)
     .improve-tag{padding:5px 12px}
   }
 
+  /* ─── Hub：雅思 / 健身 双入口 ─── */
+  .hub-page{min-height:calc(100vh - 57px);padding:36px 32px 48px;display:flex;flex-direction:column;gap:28px}
+  .hub-page.hidden{display:none}
+  .hub-intro{max-width:720px}
+  .hub-kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .hub-title{font-family:var(--font-display);font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+  .hub-sub{margin-top:10px;font-size:15px;color:var(--text-secondary);line-height:1.7}
+  .hub-split{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;min-height:420px}
+  .hub-card{
+    display:flex;flex-direction:column;align-items:flex-start;text-align:left;
+    padding:32px 28px;border-radius:18px;border:1px solid var(--border);
+    background:var(--surface);box-shadow:var(--shadow-md);cursor:pointer;
+    font-family:var(--font-body);color:inherit;transition:transform .18s, box-shadow .18s, border-color .18s;
+  }
+  .hub-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  .hub-card-ielts{border-top:5px solid var(--accent)}
+  .hub-card-ielts:hover{border-color:var(--accent-mid)}
+  .hub-card-fitness{border-top:5px solid #c45c26}
+  .hub-card-fitness:hover{border-color:rgba(196,92,38,.35)}
+  .hub-card-icon{font-size:36px;line-height:1;margin-bottom:18px}
+  .hub-card-name{font-family:var(--font-display);font-size:28px;font-weight:700;letter-spacing:-.02em}
+  .hub-card-desc{margin-top:10px;font-size:14px;color:var(--text-secondary);line-height:1.7;flex:1}
+  .hub-card-meta{margin-top:22px;font-size:13px;font-weight:600;color:var(--accent)}
+  .hub-card-fitness .hub-card-meta{color:#c45c26}
+  .hub-card-go{margin-top:18px;font-size:13px;font-weight:700}
+
+  /* ─── Fitness workspace ─── */
+  .fitness-page{padding:28px 32px 48px;max-width:1080px;margin:0 auto}
+  .fit-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .fit-title{font-family:var(--font-display);font-size:28px;font-weight:700}
+  .fit-sub{margin-top:6px;font-size:14px;color:var(--text-secondary);line-height:1.6}
+  .fit-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+  .fit-stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;box-shadow:var(--shadow-sm)}
+  .fit-stat-value{font-family:var(--font-mono);font-size:22px;font-weight:700;line-height:1.2}
+  .fit-stat-label{margin-top:4px;font-size:12px;color:var(--text-tertiary);font-weight:500}
+  .fit-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+  .fit-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-sm);margin-bottom:16px}
+  .fit-card h3{font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:6px}
+  .fit-card-desc{font-size:13px;color:var(--text-secondary);margin-bottom:16px;line-height:1.6}
+  .fit-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fit-field{display:flex;flex-direction:column;gap:6px}
+  .fit-field.full{grid-column:1 / -1}
+  .fit-field label{font-size:12px;font-weight:600;color:var(--text-secondary)}
+  .fit-input,.fit-select,.fit-textarea{
+    width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--radius);
+    font-family:var(--font-body);font-size:14px;background:var(--surface);color:var(--text-primary);outline:none;
+  }
+  .fit-input:focus,.fit-select:focus,.fit-textarea:focus{border-color:#c45c26}
+  .fit-textarea{min-height:72px;resize:vertical;line-height:1.5}
+  .fit-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .fit-btn{padding:10px 16px;border-radius:var(--radius);border:none;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font-body)}
+  .fit-btn-primary{background:#c45c26;color:#fff}
+  .fit-btn-primary:hover{background:#a64b1d}
+  .fit-btn-secondary{background:var(--surface-2);color:var(--text-primary);border:1px solid var(--border)}
+  .fit-history{display:flex;flex-direction:column;gap:8px}
+  .fit-day{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-2);cursor:pointer}
+  .fit-day:hover{border-color:rgba(196,92,38,.35)}
+  .fit-day.active{background:rgba(196,92,38,.08);border-color:#c45c26}
+  .fit-day-date{font-family:var(--font-mono);font-size:13px;font-weight:700}
+  .fit-day-meta{font-size:12px;color:var(--text-secondary);text-align:right}
+  .fit-empty{padding:18px;text-align:center;color:var(--text-tertiary);font-size:13px;border:1px dashed var(--border);border-radius:var(--radius)}
+  .fit-ok{margin-top:10px;font-size:13px;color:var(--correct);font-weight:600}
+  .fit-goal-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+  .fit-goal-row:last-child{border-bottom:none}
+  .fit-goal-row span:last-child{font-weight:700;font-family:var(--font-mono)}
+
+  @media(max-width:900px){
+    .hub-page{padding:22px 16px 36px}
+    .hub-title{font-size:26px}
+    .hub-split{grid-template-columns:1fr;min-height:0}
+    .hub-card{padding:24px 20px}
+    .fitness-page{padding:18px 16px 36px}
+    .fit-stats{grid-template-columns:1fr 1fr}
+    .fit-grid{grid-template-columns:1fr}
+    .fit-form{grid-template-columns:1fr}
+  }
+  @media(max-width:768px){
+    .fit-input,.fit-select,.fit-textarea{font-size:16px}
+  }
+
 </style>
 </head>
 <body>
@@ -1089,9 +1169,9 @@ html{font-family:var(--font-body);background:var(--bg);color:var(--text-primary)
 <!-- ═══ Top Bar ═══ -->
 <header class="topbar">
   <div class="topbar-brand">
-    <a id="btnBackHome" onclick="goHome()" class="topbar-back" style="display:none"><span class="back-long">← 返回首页</span><span class="back-short">← 返回</span></a>
-    <div class="topbar-logo">IELTS</div>
-    <span class="topbar-title" id="topbarTitle">IELTS AI Grader</span>
+    <a id="btnBackHome" onclick="handleTopbarBack()" class="topbar-back" style="display:none"><span class="back-long">← 返回</span><span class="back-short">← 返回</span></a>
+    <div class="topbar-logo" id="topbarLogo">GO</div>
+    <span class="topbar-title" id="topbarTitle">个人工作台</span>
   </div>
   <nav class="topbar-nav">
     <button class="sidebar-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="侧边栏" style="display:none">☰</button>
@@ -1102,8 +1182,33 @@ html{font-family:var(--font-body);background:var(--bg);color:var(--text-primary)
   </nav>
 </header>
 
-<!-- ═══ Home Page（左入口栏 + 右 60 天学习计划） ═══ -->
-<div class="home-page" id="homePage">
+<!-- ═══ Hub：雅思 / 健身 双入口 ═══ -->
+<div class="hub-page" id="hubPage">
+  <div class="hub-intro">
+    <div class="hub-kicker">Daily Studio</div>
+    <h1 class="hub-title">今天从哪一块开始</h1>
+    <p class="hub-sub">左边是雅思备考，右边是健身管理。两边各占一半，数据分开保存，每天都可以接着用。</p>
+  </div>
+  <div class="hub-split">
+    <button class="hub-card hub-card-ielts" type="button" onclick="enterIelts()">
+      <div class="hub-card-icon">🎓</div>
+      <div class="hub-card-name">雅思</div>
+      <div class="hub-card-desc">60 天学习计划、写作批改、口语评分、听力同义替换和背单词。当前只保留 Eric 的备考进度。</div>
+      <div class="hub-card-meta" id="hubIeltsMeta">进入后继续今天的计划</div>
+      <div class="hub-card-go">进入雅思 →</div>
+    </button>
+    <button class="hub-card hub-card-fitness" type="button" onclick="enterFitness()">
+      <div class="hub-card-icon">💪</div>
+      <div class="hub-card-name">健身管理</div>
+      <div class="hub-card-desc">先填名字和目标，再每天记录饮食、睡眠、体重、饮水和运动。坚持打卡，就能看到连续天数和最近记录。</div>
+      <div class="hub-card-meta" id="hubFitnessMeta">还没有建立档案</div>
+      <div class="hub-card-go">进入健身 →</div>
+    </button>
+  </div>
+</div>
+
+<!-- ═══ IELTS Home（左入口栏 + 右 60 天学习计划） ═══ -->
+<div class="home-page hidden" id="homePage">
   <aside class="home-rail">
     <div class="home-rail-head">
       <span class="home-rail-logo">🎓</span>
@@ -1140,6 +1245,13 @@ html{font-family:var(--font-body);background:var(--bg);color:var(--text-primary)
     <div class="home-rail-section">
       <div class="home-rail-heading">👤 学习身份</div>
       <div class="home-rail-identity" id="planIdentityToggle"></div>
+    </div>
+    <div class="home-rail-section">
+      <div class="home-rail-item" onclick="goHub()">
+        <div class="home-rail-item-body">
+          <div class="home-rail-item-name">← 返回总入口</div>
+        </div>
+      </div>
     </div>
   </aside>
 
@@ -1714,7 +1826,7 @@ html{font-family:var(--font-body);background:var(--bg);color:var(--text-primary)
     <div class="sidebar-section animate-in">
       <div class="sidebar-heading">👤 当前身份</div>
       <div id="vocabSidebarIdentity" style="font-size:14px;font-weight:700;color:var(--accent);margin-bottom:8px">-</div>
-      <button class="btn btn-secondary" onclick="showVocabIdentityScreen()" style="width:100%;font-size:12px">🔄 切换身份</button>
+      <button class="btn btn-secondary" onclick="showVocabIdentityScreen()" style="width:100%;font-size:12px;display:none">🔄 切换身份</button>
     </div>
     <div class="sidebar-section animate-in delay-1">
       <div class="sidebar-heading">📊 学习进度</div>
@@ -1747,11 +1859,6 @@ html{font-family:var(--font-body);background:var(--bg);color:var(--text-primary)
           <span class="vocab-identity-avatar">👤</span>
           <div class="vocab-identity-name">Eric</div>
           <div class="vocab-identity-progress" id="vocabIdEric">已掌握 0 词</div>
-        </div>
-        <div class="vocab-identity-card" onclick="selectVocabIdentity('sophia')">
-          <span class="vocab-identity-avatar">👤</span>
-          <div class="vocab-identity-name">Sophia</div>
-          <div class="vocab-identity-progress" id="vocabIdSophia">已掌握 0 词</div>
         </div>
       </div>
     </div>
@@ -1866,6 +1973,11 @@ html{font-family:var(--font-body);background:var(--bg);color:var(--text-primary)
 </div>
 </div><!-- /#vocabularyWorkspace -->
 
+<!-- ═══ Fitness Workspace ═══ -->
+<div class="workspace" id="fitnessWorkspace">
+  <div class="fitness-page" id="fitnessPage"></div>
+</div>
+
 <!-- 口语题库弹窗 -->
 <div class="modal-overlay" id="speakingTopicModal" onclick="if(event.target===this)closeSpeakingTopicBank()">
   <div class="modal-box speaking-topic-box">
@@ -1901,10 +2013,12 @@ html{font-family:var(--font-body);background:var(--bg);color:var(--text-primary)
 <script src="speaking-qa-topics.js"></script>
 <script src="simon-lessons.js"></script>
 <script src="study-plan-preset.js"></script>
+<script src="study-plan-preset-eric.js"></script>
+<script src="fitness.js"></script>
 <script>
 // ══════════════════════════════════════════════════════════════
 // CONFIG & STATE
-const APP_VERSION = '2.12.0'; // + 60天学习计划：首页改版为「左功能入口栏 + 右60天计划」，逐日任务/时长目标/完成打勾，按 Eric·Sophia 身份隔离
+const APP_VERSION = '3.0.0'; // 总入口拆成雅思 + 健身；雅思只保留 Eric
 // ══════════════════════════════════════════════════════════════
 let currentTaskType = 'task2'; // 'task1' or 'task2'
 let gradingResult = null;
@@ -1925,7 +2039,7 @@ let tipInterval = null;
 // ══════════════════════════════════════════════════════════════
 // APP MODE & SPEAKING STATE
 // ══════════════════════════════════════════════════════════════
-let appMode = 'home'; // 'home' | 'writing' | 'speaking' | 'listening' | 'vocabulary'
+let appMode = 'hub'; // 'hub' | 'home' | 'writing' | 'speaking' | 'listening' | 'vocabulary' | 'fitness'
 
 // Speaking globals
 let speakingResult = null;
@@ -2208,79 +2322,115 @@ const LISTENING_TRAP_GROUPS = [
 // ══════════════════════════════════════════════════════════════
 // APP MODE NAVIGATION
 // ══════════════════════════════════════════════════════════════
+function hideAllWorkspaces() {
+  ['writingWorkspace', 'speakingWorkspace', 'listeningWorkspace', 'vocabularyWorkspace', 'fitnessWorkspace'].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('active');
+  });
+}
+
+function hideSidebarToggles() {
+  document.getElementById('sidebarToggleBtn').style.display = 'none';
+  document.getElementById('speakingSidebarToggle').style.display = 'none';
+  document.getElementById('listeningSidebarToggle').style.display = 'none';
+  document.getElementById('vocabularySidebarToggle').style.display = 'none';
+}
+
+function setTopbarChrome(opts) {
+  opts = opts || {};
+  document.getElementById('topbarLogo').textContent = opts.logo || 'GO';
+  document.getElementById('topbarTitle').textContent = opts.title || '个人工作台';
+  document.getElementById('btnBackHome').style.display = opts.back ? '' : 'none';
+}
+
+function handleTopbarBack() {
+  if (appMode === 'home' || appMode === 'fitness') goHub();
+  else goHome();
+}
+
+function goHub() {
+  appMode = 'hub';
+  document.getElementById('hubPage').classList.remove('hidden');
+  document.getElementById('homePage').classList.add('hidden');
+  hideAllWorkspaces();
+  hideSidebarToggles();
+  setTopbarChrome({ logo: 'GO', title: '个人工作台', back: false });
+  stopPlayback();
+  if (speakingAudioUrl) { URL.revokeObjectURL(speakingAudioUrl); speakingAudioUrl = null; }
+  if (audioStream) { audioStream.getTracks().forEach(t => t.stop()); audioStream = null; }
+  resetSpeakingSessionGlobals();
+  renderHubMeta();
+  window.scrollTo(0, 0);
+}
+
+function enterIelts() {
+  goHome();
+}
+
+function enterFitness() {
+  appMode = 'fitness';
+  document.getElementById('hubPage').classList.add('hidden');
+  document.getElementById('homePage').classList.add('hidden');
+  hideAllWorkspaces();
+  document.getElementById('fitnessWorkspace').classList.add('active');
+  hideSidebarToggles();
+  setTopbarChrome({ logo: 'FIT', title: '健身管理', back: true });
+  if (typeof renderFitness === 'function') renderFitness();
+  window.scrollTo(0, 0);
+}
+
 function enterMode(mode) {
   appMode = mode;
+  document.getElementById('hubPage').classList.add('hidden');
   document.getElementById('homePage').classList.add('hidden');
+  hideAllWorkspaces();
 
   if (mode === 'writing') {
     document.getElementById('writingWorkspace').classList.add('active');
-    document.getElementById('speakingWorkspace').classList.remove('active');
-    document.getElementById('listeningWorkspace').classList.remove('active');
-    document.getElementById('vocabularyWorkspace').classList.remove('active');
-    document.getElementById('topbarTitle').textContent = 'IELTS Essay Grader';
+    setTopbarChrome({ logo: 'IELTS', title: 'IELTS Essay Grader', back: true });
     document.getElementById('sidebarToggleBtn').style.display = '';
     document.getElementById('speakingSidebarToggle').style.display = 'none';
     document.getElementById('listeningSidebarToggle').style.display = 'none';
     document.getElementById('vocabularySidebarToggle').style.display = 'none';
   } else if (mode === 'speaking') {
-    document.getElementById('writingWorkspace').classList.remove('active');
     document.getElementById('speakingWorkspace').classList.add('active');
-    document.getElementById('listeningWorkspace').classList.remove('active');
-    document.getElementById('vocabularyWorkspace').classList.remove('active');
-    document.getElementById('topbarTitle').textContent = 'IELTS Speaking Grader';
+    setTopbarChrome({ logo: 'IELTS', title: 'IELTS Speaking Grader', back: true });
     document.getElementById('sidebarToggleBtn').style.display = 'none';
     document.getElementById('speakingSidebarToggle').style.display = '';
     document.getElementById('listeningSidebarToggle').style.display = 'none';
     document.getElementById('vocabularySidebarToggle').style.display = 'none';
-    // Groq key check happens at submit time — no auto-prompt on entry
     renderSpeakingPartUI();
   } else if (mode === 'listening') {
-    document.getElementById('writingWorkspace').classList.remove('active');
-    document.getElementById('speakingWorkspace').classList.remove('active');
     document.getElementById('listeningWorkspace').classList.add('active');
-    document.getElementById('vocabularyWorkspace').classList.remove('active');
-    document.getElementById('topbarTitle').textContent = 'IELTS Listening Trainer';
+    setTopbarChrome({ logo: 'IELTS', title: 'IELTS Listening Trainer', back: true });
     document.getElementById('sidebarToggleBtn').style.display = 'none';
     document.getElementById('speakingSidebarToggle').style.display = 'none';
     document.getElementById('listeningSidebarToggle').style.display = '';
     document.getElementById('vocabularySidebarToggle').style.display = 'none';
     initListening();
   } else if (mode === 'vocabulary') {
-    document.getElementById('writingWorkspace').classList.remove('active');
-    document.getElementById('speakingWorkspace').classList.remove('active');
-    document.getElementById('listeningWorkspace').classList.remove('active');
     document.getElementById('vocabularyWorkspace').classList.add('active');
-    document.getElementById('topbarTitle').textContent = 'IELTS Vocabulary Trainer';
+    setTopbarChrome({ logo: 'IELTS', title: 'IELTS Vocabulary Trainer', back: true });
     document.getElementById('sidebarToggleBtn').style.display = 'none';
     document.getElementById('speakingSidebarToggle').style.display = 'none';
     document.getElementById('listeningSidebarToggle').style.display = 'none';
     document.getElementById('vocabularySidebarToggle').style.display = '';
     initVocabulary();
   }
-  document.getElementById('btnBackHome').style.display = '';
   window.scrollTo(0, 0);
 }
 
 function goHome() {
   appMode = 'home';
+  document.getElementById('hubPage').classList.add('hidden');
   document.getElementById('homePage').classList.remove('hidden');
-  document.getElementById('writingWorkspace').classList.remove('active');
-  document.getElementById('speakingWorkspace').classList.remove('active');
-  document.getElementById('listeningWorkspace').classList.remove('active');
-  document.getElementById('vocabularyWorkspace').classList.remove('active');
-  document.getElementById('topbarTitle').textContent = 'IELTS AI Grader';
-  document.getElementById('btnBackHome').style.display = 'none';
-  // 首页没有侧边栏抽屉，把四个工作区的 ☰ 全部藏掉（☰ 只在进入工作区后才有用）
-  document.getElementById('sidebarToggleBtn').style.display = 'none';
-  document.getElementById('speakingSidebarToggle').style.display = 'none';
-  document.getElementById('listeningSidebarToggle').style.display = 'none';
-  document.getElementById('vocabularySidebarToggle').style.display = 'none';
-  // Stop any playing audio
+  hideAllWorkspaces();
+  hideSidebarToggles();
+  setTopbarChrome({ logo: 'IELTS', title: 'IELTS AI Grader', back: true });
   stopPlayback();
   if (speakingAudioUrl) { URL.revokeObjectURL(speakingAudioUrl); speakingAudioUrl = null; }
   if (audioStream) { audioStream.getTracks().forEach(t => t.stop()); audioStream = null; }
   resetSpeakingSessionGlobals();
-  // 回到首页 = 回到 60 天计划页，并定位到当前天
   planView = 'overview';
   planDetailDay = null;
   initStudyPlan({ locate: true });
@@ -3388,7 +3538,7 @@ function resetAll() {
     document.getElementById('speakingInputPanel').classList.remove('hidden');
     return;
   }
-  if (appMode === 'home') { enterMode('writing'); return; }
+  if (appMode === 'home' || appMode === 'hub' || appMode === 'fitness') { enterIelts(); enterMode('writing'); return; }
   document.getElementById('gradingView').classList.remove('active');
   document.getElementById('inputPanel').classList.remove('hidden');
   document.getElementById('exportBtn').style.display = 'none';
@@ -6005,7 +6155,7 @@ function exportListeningResult() {
 const VOCAB_DAILY_NEW = 20;
 const VOCAB_INTERVALS = { 1: 86400000, 2: 172800000, 3: 345600000, 4: 604800000, 5: 1296000000 }; // 1d/2d/4d/7d/15d
 
-let vocabIdentity = null;   // 'eric' | 'sophia'
+let vocabIdentity = null;   // 当前只开放 'eric'
 let vocabActiveCat = 'all'; // 当前分类筛选
 let vocabBrowseList = [];   // 当前筛选后的浏览列表
 let vocabBrowseIndex = 0;
@@ -6054,12 +6204,8 @@ function applyVocabRating(word, rating) {
 // ─── 入口 / 身份选择 ───
 
 function initVocabulary() {
-  updateVocabIdentityCards();
-  if (vocabIdentity) {
-    enterVocabMain();
-  } else {
-    showVocabIdentityScreen();
-  }
+  vocabIdentity = 'eric';
+  enterVocabMain();
 }
 
 function showVocabIdentityScreen() {
@@ -6072,10 +6218,10 @@ function showVocabIdentityScreen() {
 
 function updateVocabIdentityCards() {
   const p = getVocabProgress();
-  ['eric', 'sophia'].forEach(id => {
+  ['eric'].forEach(id => {
     const words = p[id] || {};
     const mastered = Object.values(words).filter(s => s && s.level >= 3).length;
-    const el = document.getElementById('vocabId' + (id === 'eric' ? 'Eric' : 'Sophia'));
+    const el = document.getElementById('vocabIdEric');
     if (el) el.textContent = '已掌握 ' + mastered + ' 词';
   });
 }
@@ -6088,7 +6234,7 @@ function selectVocabIdentity(id) {
 function enterVocabMain() {
   document.getElementById('vocabIdentityScreen').style.display = 'none';
   document.getElementById('vocabMain').style.display = '';
-  document.getElementById('vocabSidebarIdentity').textContent = vocabIdentity === 'eric' ? '👤 Eric' : '👤 Sophia';
+  document.getElementById('vocabSidebarIdentity').textContent = '👤 Eric';
   const as = document.getElementById('vocabAutoSpeak');
   if (as) as.checked = getVocabAutoSpeak();
   resetVocabBrowse();
@@ -6388,7 +6534,7 @@ function updateVocabSidebar() {
   const learning = values.filter(s => s && s.level >= 1 && s.level < 3).length;
   const due = values.filter(s => s && s.next && s.next <= now).length;
   const totalPct = Math.round(mastered / VOCAB_ALL_WORDS.length * 100);
-  document.getElementById('vocabSidebarIdentity').textContent = vocabIdentity === 'eric' ? '👤 Eric' : '👤 Sophia';
+  document.getElementById('vocabSidebarIdentity').textContent = '👤 Eric';
   document.getElementById('vspMastered').textContent = mastered;
   document.getElementById('vspLearning').textContent = learning;
   document.getElementById('vspDue').textContent = due;
@@ -6477,7 +6623,7 @@ function fmtShareDate(d) {
 
 function openVocabShare() {
   if (!vocabIdentity) { alert('请先选择学习身份'); return; }
-  const name = vocabIdentity === 'eric' ? 'Eric' : 'Sophia';
+  const name = 'Eric';
   const stats = getVocabShareStats();
   const prev = getVocabShareSnapshots()[vocabIdentity] || null;
   const now = Date.now();
@@ -6587,11 +6733,8 @@ const SP_DEFAULT_TARGET = 360;  // 每天默认目标时长，单位分钟（6 �
 const SP_DAYS = 60;
 const SP_NEW_TASK_MIN = 0;      // 新任务默认时长（分钟）—— 默认 0，时/分两个输入框各自独立，用户填多少算多少
 
-// 计划页当前开放的身份。Eric 的 G类 计划 2026-09-30 起暂时收起，入口栏不再出现他的按钮，
-// 已存下的 eric 计划也会被清掉（见 spPurgeRetiredIdentities）。底稿保留在
-// study-plan-preset-eric.js（该文件不加载）。要恢复：把 'eric' 加回这里，并把那份底稿贴回
-// study-plan-preset.js 的 STUDY_PLAN_PRESETS。
-const PLAN_IDENTITIES = ['sophia'];
+// 计划页当前只开放 Eric。Sophia 已从界面移除；不在名单里的身份会在启动时被清掉。
+const PLAN_IDENTITIES = ['eric'];
 
 let planIdentity = null;        // PLAN_IDENTITIES 中的某一个 | null —— 计划自己的身份，不复用 vocabIdentity
 let spStore = null;             // 内存中的 { eric:{...}, sophia:{...} }，已归一化
@@ -7299,19 +7442,18 @@ document.addEventListener('scroll', closeAllTips, true);
 // INIT
 // ══════════════════════════════════════════════════════════════
 document.addEventListener('DOMContentLoaded', () => {
-  // Start on home page
-  document.getElementById('homePage').classList.remove('hidden');
+  document.getElementById('hubPage').classList.remove('hidden');
+  document.getElementById('homePage').classList.add('hidden');
   document.getElementById('writingWorkspace').classList.remove('active');
   document.getElementById('speakingWorkspace').classList.remove('active');
   document.getElementById('listeningWorkspace').classList.remove('active');
   document.getElementById('vocabularyWorkspace').classList.remove('active');
+  document.getElementById('fitnessWorkspace').classList.remove('active');
   document.getElementById('gradingView').classList.remove('active');
   drawIdleWaveform();
-  // init listening glossary in background
   initListening();
-  // init 60-day study plan (home page right pane)
   initStudyPlan({ locate: true });
-  // 不再主动弹 API Key 引导窗：需要配置时由用户自己点右上角 ⚙ 设置
+  goHub();
 });
 </script>
 
