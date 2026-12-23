@@ -1,6 +1,6 @@
 # 个人工作台 — 雅思备考与健身管理
 
-打开网站后先看到两个入口：**雅思** 和 **健身管理**。雅思侧保留 60 天学习计划、写作批改、口语评分、听力同义替换和背单词，当前只保留 Eric。健身侧可填写名字和目标，并每天记录饮食、睡眠、体重、饮水和运动。评分基于 DeepSeek API + Groq Whisper，部署在 GitHub Pages。
+打开网站后主页面是 **两人健身计划**（Eric 和雪韵诗）。右上角有一个小的 **雅思** 入口，进入前需要密码。雅思侧保留 60 天学习计划、写作批改、口语评分、听力同义替换和背单词，当前只保留 Eric。健身侧按人分开设定目标，并每天记录饮食、睡眠、体重、饮水和运动。评分基于 DeepSeek API + Groq Whisper，部署在 GitHub Pages。
 
 > 🔗 **在线地址**: [funkyericgou-max.github.io/ielts-essay-grader](https://funkyericgou-max.github.io/ielts-essay-grader/)
 > 📦 **仓库地址**: [github.com/funkyericgou-max/ielts-essay-grader](https://github.com/funkyericgou-max/ielts-essay-grader)
@@ -8,9 +8,9 @@
 ## 🚀 快速开始
 
 1. 打开 **[funkyericgou-max.github.io/ielts-essay-grader](https://funkyericgou-max.github.io/ielts-essay-grader/)**
-2. 首页左右两块入口：左边进 **雅思**，右边进 **健身管理**
-3. 雅思：右侧是 Eric 的 **📅 60 天学习计划**，左侧栏是写作 / 口语 / 听力 / 背单词
-4. 健身：先填名字和目标，再每天保存饮食、睡眠等打卡数据
+2. 首页是 Eric 和雪韵诗的健身计划，右上角小入口进 **雅思**
+3. 雅思：输入密码后，右侧是 Eric 的 **📅 60 天学习计划**，左侧栏是写作 / 口语 / 听力 / 背单词
+4. 健身：点一个人进去，先设目标，再每天保存饮食、睡眠等打卡数据
 5. Writing/Speaking：点击右上角 **⚙ 设置**，填入对应的 API Key
 
 > 🔐 API Key 仅存储在浏览器本地，不会上传到任何服务器。
@@ -29,7 +29,7 @@
 | **口语评分** | 录音 → STT 转写 → FC/LR/GRA/P 四维度 AI 评分 + 流利度图表 |
 | **听力练习** | 115 组高频同义替换游戏化练习，8 大场景，错误追踪 |
 | **背单词** | 1000 个 G类核心词，闪卡浏览 + 间隔重复，当前只保留 Eric，零 API |
-| **健身管理** | 填写名字和目标后，每天记录饮食、睡眠、体重、饮水和运动，数据存在浏览器本地 |
+| **健身管理** | Eric 和雪韵诗各有一份计划：设定目标后，每天记录饮食、睡眠、体重、饮水和运动，数据存在浏览器本地 |
 | **导出报告** | 一键下载完整 Markdown 批改/练习报告 |
 | **Few-Shot 锚定** | 内嵌官方考官判定的标准样文，AI 评分偏离度 ≤ ±0.5 |
 
