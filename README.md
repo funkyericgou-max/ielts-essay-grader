@@ -10,7 +10,7 @@
 1. 打开 **[funkyericgou-max.github.io/ielts-essay-grader](https://funkyericgou-max.github.io/ielts-essay-grader/)**
 2. 首页是 Eric 和雪韵诗的健身计划，右上角小入口进 **雅思**
 3. 雅思：输入密码后，右侧是 Eric 的 **📅 60 天学习计划**，左侧栏是写作 / 口语 / 听力 / 背单词
-4. 健身：点一个人进去，先设目标，再每天保存饮食、睡眠等打卡数据
+4. 健身：首页直接看到两人计划，点「记今天」在同一张卡片里保存饮食、睡眠等数据
 5. Writing/Speaking：点击右上角 **⚙ 设置**，填入对应的 API Key
 
 > 🔐 API Key 仅存储在浏览器本地，不会上传到任何服务器。

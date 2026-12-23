@@ -1086,6 +1086,24 @@ html{font-family:var(--font-body);background:var(--bg);color:var(--text-primary)
   .hub-page{min-height:calc(100vh - 57px);padding:36px 32px 48px;display:flex;flex-direction:column;gap:28px}
   .hub-page.hidden{display:none}
   .hub-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .hub-who{position:relative;flex-shrink:0;margin-top:6px}
+  .hub-who-btn{
+    padding:8px 12px;border-radius:999px;border:1px solid var(--border);
+    background:var(--surface);color:var(--text-primary);
+    font-family:var(--font-body);font-size:13px;font-weight:700;cursor:pointer;
+  }
+  .hub-who-btn:hover{border-color:#c45c26;color:#c45c26}
+  .hub-who-menu{
+    display:none;position:absolute;right:0;top:calc(100% + 6px);min-width:140px;
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    box-shadow:var(--shadow-md);padding:6px;z-index:20;
+  }
+  .hub-who-menu.open{display:flex;flex-direction:column;gap:4px}
+  .hub-who-menu button{
+    border:none;background:transparent;text-align:left;padding:8px 10px;border-radius:8px;
+    font-family:var(--font-body);font-size:13px;font-weight:600;cursor:pointer;color:var(--text-primary);
+  }
+  .hub-who-menu button:hover,.hub-who-menu button.active{background:rgba(196,92,38,.1);color:#c45c26}
   .hub-intro{max-width:720px}
   .hub-kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#c45c26;margin-bottom:8px}
   .hub-title{font-family:var(--font-display);font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
@@ -1096,19 +1114,35 @@ html{font-family:var(--font-body);background:var(--bg);color:var(--text-primary)
   }
   .topbar-ielts:hover{border-color:var(--accent);color:var(--accent)}
   .topbar-ielts.hidden{display:none}
-  .hub-people{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;min-height:360px}
-  .hub-person{
-    display:flex;flex-direction:column;align-items:flex-start;text-align:left;
-    padding:32px 28px;border-radius:18px;border:1px solid var(--border);border-top:5px solid #c45c26;
-    background:var(--surface);box-shadow:var(--shadow-md);cursor:pointer;
-    font-family:var(--font-body);color:inherit;transition:transform .18s, box-shadow .18s, border-color .18s;
+  .hub-people{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  .fit-board{
+    display:flex;flex-direction:column;gap:14px;
+    padding:22px 20px;border-radius:18px;border:1px solid var(--border);border-top:5px solid #c45c26;
+    background:var(--surface);box-shadow:var(--shadow-md);
   }
-  .hub-person:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:rgba(196,92,38,.35)}
-  .hub-person-icon{font-size:36px;line-height:1;margin-bottom:18px}
-  .hub-person-name{font-family:var(--font-display);font-size:28px;font-weight:700;letter-spacing:-.02em}
-  .hub-person-desc{margin-top:10px;font-size:14px;color:var(--text-secondary);line-height:1.7;flex:1}
-  .hub-person-meta{margin-top:22px;font-size:13px;font-weight:600;color:#c45c26}
-  .hub-person-go{margin-top:18px;font-size:13px;font-weight:700}
+  .fit-board-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .fit-board-name{font-family:var(--font-display);font-size:26px;font-weight:700;letter-spacing:-.02em}
+  .fit-board-goal{margin-top:4px;font-size:13px;color:var(--text-secondary);line-height:1.5}
+  .fit-pill{flex-shrink:0;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700}
+  .fit-pill.done{background:rgba(22,160,133,.12);color:var(--correct)}
+  .fit-pill.todo{background:rgba(196,92,38,.12);color:#c45c26}
+  .fit-progress-wrap{display:flex;flex-direction:column;gap:6px}
+  .fit-progress-text{font-size:13px;font-weight:700;color:var(--text-primary)}
+  .fit-progress-bar{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+  .fit-progress-bar span{display:block;height:100%;background:#c45c26;border-radius:999px}
+  .fit-lines{display:flex;flex-direction:column}
+  .fit-line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;line-height:1.45}
+  .fit-line:last-child{border-bottom:none}
+  .fit-line span:first-child{color:var(--text-secondary);flex-shrink:0}
+  .fit-line span:last-child{font-weight:700;text-align:right}
+  .fit-section-title{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--text-tertiary);margin-top:2px}
+  .fit-remind{margin:0;padding:10px 12px 10px 28px;background:rgba(196,92,38,.08);border-radius:var(--radius);color:var(--text-primary);font-size:13px;line-height:1.7}
+  .fit-remind.ok{background:rgba(22,160,133,.1)}
+  .fit-today-line{font-size:13px;color:var(--text-secondary);line-height:1.6}
+  .fit-board-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .fit-board-panel{padding-top:4px;border-top:1px solid var(--border)}
+  .fit-board .fit-form{grid-template-columns:1fr 1fr}
+  .fit-board .fit-card{box-shadow:none;margin:0;padding:0;border:none}
 
   /* ─── Fitness workspace ─── */
   .fitness-page{padding:28px 32px 48px;max-width:1080px;margin:0 auto}
@@ -1153,13 +1187,16 @@ html{font-family:var(--font-body);background:var(--bg);color:var(--text-primary)
   @media(max-width:900px){
     .hub-page{padding:22px 16px 36px}
     .hub-title{font-size:26px}
-    .hub-top{flex-direction:column}
-    .hub-people{grid-template-columns:1fr;min-height:0}
-    .hub-person{padding:24px 20px}
+    .hub-top{flex-direction:row;align-items:flex-start}
+    .hub-who{margin-top:0}
+    .hub-people{grid-template-columns:1fr}
+    .fit-board{padding:18px 16px}
+    .fit-board-name{font-size:22px}
+    .fit-line{font-size:15px}
     .fitness-page{padding:18px 16px 36px}
     .fit-stats{grid-template-columns:1fr 1fr}
     .fit-grid{grid-template-columns:1fr}
-    .fit-form{grid-template-columns:1fr}
+    .fit-form,.fit-board .fit-form{grid-template-columns:1fr}
   }
   @media(max-width:768px){
     .fit-input,.fit-select,.fit-textarea{font-size:16px}
@@ -1194,25 +1231,17 @@ html{font-family:var(--font-body);background:var(--bg);color:var(--text-primary)
     <div class="hub-intro">
       <div class="hub-kicker">Fitness</div>
       <h1 class="hub-title">两人健身计划</h1>
-      <p class="hub-sub">点一个人进去，设定目标，再每天记录饮食、睡眠、体重、饮水和运动。两个人的数据分开保存。</p>
+      <p class="hub-sub">打开就能看到每个人的目标、进度、体重变化和今天还差什么。点「记今天」用文字记下饮食、睡眠和运动。</p>
+    </div>
+    <div class="hub-who">
+      <button class="hub-who-btn" id="hubWhoBtn" type="button" onclick="fitToggleWhoMenu()">我是谁</button>
+      <div class="hub-who-menu" id="hubWhoMenu">
+        <button type="button" data-who="eric" onclick="fitChooseWho('eric')">我是 Eric</button>
+        <button type="button" data-who="xueyunshi" onclick="fitChooseWho('xueyunshi')">我是雪韵诗</button>
+      </div>
     </div>
   </div>
-  <div class="hub-people">
-    <button class="hub-person" type="button" onclick="enterFitness('eric')">
-      <div class="hub-person-icon">💪</div>
-      <div class="hub-person-name">Eric</div>
-      <div class="hub-person-desc">Eric 的健身目标与每日打卡。</div>
-      <div class="hub-person-meta" id="hubFitEric">还没有建立档案</div>
-      <div class="hub-person-go">进入 Eric 的计划 →</div>
-    </button>
-    <button class="hub-person" type="button" onclick="enterFitness('xueyunshi')">
-      <div class="hub-person-icon">💪</div>
-      <div class="hub-person-name">雪韵诗</div>
-      <div class="hub-person-desc">雪韵诗的健身目标与每日打卡。</div>
-      <div class="hub-person-meta" id="hubFitXue">还没有建立档案</div>
-      <div class="hub-person-go">进入雪韵诗的计划 →</div>
-    </button>
-  </div>
+  <div class="hub-people" id="hubPeople"></div>
 </div>
 
 <!-- ═══ IELTS Home（左入口栏 + 右 60 天学习计划） ═══ -->
@@ -2040,7 +2069,7 @@ html{font-family:var(--font-body);background:var(--bg);color:var(--text-primary)
 <script>
 // ══════════════════════════════════════════════════════════════
 // CONFIG & STATE
-const APP_VERSION = '3.1.0'; // 主页改成两人健身计划，雅思改成小入口
+const APP_VERSION = '3.3.1'; // 首页可选择我是谁，自己的计划排在前面
 // ══════════════════════════════════════════════════════════════
 let currentTaskType = 'task2'; // 'task1' or 'task2'
 let gradingResult = null;
@@ -7498,6 +7527,10 @@ function closeAllTips() {
 }
 
 document.addEventListener('click', function (e) {
+  const who = document.getElementById('hubWhoMenu');
+  if (who && who.classList.contains('open') && !(e.target.closest && e.target.closest('.hub-who'))) {
+    who.classList.remove('open');
+  }
   const tip = e.target && e.target.closest ? e.target.closest(IELTS_TIP_SEL) : null;
   const wasOpen = !!(tip && tip.classList.contains('tip-open'));
   closeAllTips();                       // 同屏只允许开一个
